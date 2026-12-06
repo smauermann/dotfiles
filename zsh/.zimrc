@@ -13,11 +13,11 @@ zmodule homebrew
 zmodule joke/zim-kubectl
 zmodule joke/zim-helm
 
-# Tools
-zmodule fzf            # key bindings, completion, auto-detects fd + previews
-zmodule direnv         # cached/compiled direnv hook, auto-regenerates on upgrade
-zmodule joke/zim-starship  # cached/compiled starship init + completions
+# Tools (mise first: puts shims on PATH for direnv/fzf/starship)
 zmodule joke/zim-mise      # cached/compiled mise activate + completions
+zmodule direnv         # cached/compiled direnv hook, auto-regenerates on upgrade
+zmodule fzf            # key bindings, completion, auto-detects fd + previews
+zmodule joke/zim-starship  # cached/compiled starship init + completions
 
 # Shell enhancements (order matters)
 zmodule Aloxaf/fzf-tab
