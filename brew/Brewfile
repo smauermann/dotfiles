@@ -21,3 +21,4 @@ cask "obsidian"
 cask "raycast"
 cask "tailscale-app"
 mas "Slack", id: 803453959
+mas "Step Two", id: 1448916662
