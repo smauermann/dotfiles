@@ -1,8 +1,30 @@
 [tools]
+# core runtimes
 bun = "latest"
+go = "latest"
+node = "latest"
+uv = "latest"
+
+# cli tools
+awscli = "latest"
 copier = "latest"
+direnv = "latest"
+fd = "latest"
+fzf = "latest"
 github-cli = "latest"
 glab = "latest"
+jq = "latest"
+just = "latest"
+lazygit = "latest"
+neovim = "latest"
+pre-commit = "latest"
+ripgrep = "latest"
+starship = "latest"
+tmux = "latest"
+vim = "latest"
+yq = "latest"
+
+# k8s / infra
 helm = "3"
 kubectl = "latest"
 kubectx = "latest"
@@ -11,3 +33,6 @@ kustomize = "latest"
 opentofu = "latest"
 talosctl = "latest"
 terragrunt = "latest"
+
+# coding agent
+pi = "latest"
