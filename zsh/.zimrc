@@ -7,15 +7,18 @@ zmodule zsh-users/zsh-completions --fpath src
 zmodule ~/.zsh/cache/completions --fpath .
 zmodule completion
 
+# Tools
+# mise first: puts shims on PATH, must come before alias modules (kubectl/helm)
+# guard on command availability
+zmodule joke/zim-mise      # cached/compiled mise activate + completions
+zmodule direnv         # cached/compiled direnv hook, auto-regenerates on upgrade
+
 # Aliases
 zmodule ohmyzsh/ohmyzsh --root plugins/git
 zmodule homebrew
 zmodule joke/zim-kubectl
 zmodule joke/zim-helm
 
-# Tools (mise first: puts shims on PATH for direnv/fzf/starship)
-zmodule joke/zim-mise      # cached/compiled mise activate + completions
-zmodule direnv         # cached/compiled direnv hook, auto-regenerates on upgrade
 zmodule fzf            # key bindings, completion, auto-detects fd + previews
 zmodule joke/zim-starship  # cached/compiled starship init + completions
 
