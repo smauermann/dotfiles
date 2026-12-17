@@ -5,6 +5,21 @@ source ../utils.sh
 CONFIG_DIR=$HOME/.config
 mkdir -p $CONFIG_DIR
 
+# Use the brew zsh as login shell (needs sudo/chsh)
+BREW_ZSH=$(brew --prefix)/bin/zsh
+if [[ ! -x $BREW_ZSH ]]; then
+  echo "error: $BREW_ZSH not found — is zsh installed via brew?" >&2
+  exit 1
+fi
+if ! grep -qxF "$BREW_ZSH" /etc/shells; then
+  echo "Adding $BREW_ZSH to /etc/shells"
+  echo "$BREW_ZSH" | sudo tee -a /etc/shells
+fi
+if [[ $SHELL != $BREW_ZSH ]]; then
+  echo "Setting login shell to $BREW_ZSH"
+  chsh -s "$BREW_ZSH"
+fi
+
 # Link configs
 safe_link $PWD/starship.toml $HOME/.config/starship.toml
 safe_link $PWD/.zshrc $HOME/.zshrc
