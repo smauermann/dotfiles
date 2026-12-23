@@ -41,10 +41,14 @@ COMP_DIR=$HOME/.zsh/cache/completions
 # Cache brew prefix
 brew --prefix > ~/.zsh/cache/brew-prefix
 
-# Generate completions (zimfw alias modules don't include these)
-kubectl completion zsh > $COMP_DIR/_kubectl
-helm completion zsh > $COMP_DIR/_helm
-talosctl completion zsh > $COMP_DIR/_talosctl
+# Generate completions for tools without a zimfw module (zim-kubectl and zim-helm manage their own)
+rm -f "$COMP_DIR/_kubectl" "$COMP_DIR/_helm"
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+if command -v talosctl >/dev/null 2>&1; then
+  if comp=$(talosctl completion zsh 2>/dev/null) && [[ -n $comp ]]; then
+    printf '%s\n' "$comp" > "$COMP_DIR/_talosctl"
+  fi
+fi
 
 # Rebuild zcompdump
 rm -f ~/.zcompdump*
