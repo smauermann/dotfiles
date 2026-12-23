@@ -54,4 +54,5 @@ Session.vim
 ### Misc
 .idea
 .vscode
-.claude
+.claude/settings.local.json
+CLAUDE.local.md
