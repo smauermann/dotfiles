@@ -2,27 +2,22 @@ zmodule environment
 zmodule input
 zmodule utility
 
+# PATH, fpath, and modules that generate _* completion files (must run before compinit)
+zmodule homebrew               # adds /opt/homebrew/bin to PATH & site-functions to fpath
+zmodule joke/zim-mise          # cached/compiled mise activate + completions
+zmodule direnv                 # cached/compiled direnv hook, auto-regenerates on upgrade
+zmodule joke/zim-kubectl       # aliases + auto-regenerated completions
+zmodule joke/zim-helm          # auto-regenerated completions
+zmodule joke/zim-starship      # cached/compiled starship init + completions
+
 # Completions
 zmodule zsh-users/zsh-completions --fpath src
 zmodule ~/.zsh/cache/completions --fpath .
 zmodule completion
 
-# Tools
-# mise first: puts shims on PATH, must come before alias modules (kubectl/helm)
-# guard on command availability
-zmodule joke/zim-mise      # cached/compiled mise activate + completions
-zmodule direnv         # cached/compiled direnv hook, auto-regenerates on upgrade
-
-# Aliases
+# Modules that call compdef or hook into completion/ZLE (must run after compinit)
 zmodule ohmyzsh/ohmyzsh --root plugins/git
-zmodule homebrew
-zmodule joke/zim-kubectl
-zmodule joke/zim-helm
-
-zmodule fzf            # key bindings, completion, auto-detects fd + previews
-zmodule joke/zim-starship  # cached/compiled starship init + completions
-
-# Shell enhancements (order matters)
+zmodule fzf                    # key bindings, completion, auto-detects fd + previews
 zmodule Aloxaf/fzf-tab
 zmodule zsh-users/zsh-autosuggestions
 zmodule zsh-users/zsh-syntax-highlighting
